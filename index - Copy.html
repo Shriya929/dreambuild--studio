@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamBuild Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">⌂</span><div><h1>DreamBuild Studio</h1><p>Imagine it. Build it. Explore it.</p></div></div>
+    <div class="header-actions"><input id="projectName" value="My Dream Home" aria-label="Building name"><button id="saveBtn">Save design</button></div>
+  </header>
+  <main>
+    <section class="intro"><div><span class="eyebrow">YOUR LITTLE ARCHITECT STUDIO</span><h2>Make a place of your own.</h2><p>Choose a room, place it on your plan, and give it a material. Your dream building starts here.</p></div><div class="house-mark">🏡</div></section>
+    <div class="workspace">
+      <aside class="panel tools">
+        <h3>1. Choose a room</h3><p class="hint">Pick a room, then tap an empty tile.</p>
+        <div class="room-list">
+          <button class="room active" data-room="Living room">🛋️ <span>Living room</span></button>
+          <button class="room" data-room="Bedroom">🛏️ <span>Bedroom</span></button>
+          <button class="room" data-room="Kitchen">🍳 <span>Kitchen</span></button>
+          <button class="room" data-room="Bathroom">🛁 <span>Bathroom</span></button>
+          <button class="room" data-room="Study">📚 <span>Study</span></button>
+          <button class="room" data-room="Garden">🌿 <span>Garden</span></button>
+        </div>
+        <hr>
+        <h3>2. Choose a material</h3><p class="hint">Apply it to the selected room.</p>
+        <div class="materials">
+          <button class="material selected" data-material="Warm oak"><i style="background:#bd8959"></i>Warm oak</button>
+          <button class="material" data-material="Soft stone"><i style="background:#c8c5b9"></i>Soft stone</button>
+          <button class="material" data-material="Classic brick"><i style="background:#ad6550"></i>Classic brick</button>
+          <button class="material" data-material="White marble"><i style="background:#eeeae1"></i>White marble</button>
+          <button class="material" data-material="Ocean blue"><i style="background:#6d9eb0"></i>Ocean blue</button>
+          <button class="material" data-material="Garden green"><i style="background:#8eaa79"></i>Garden green</button>
+        </div>
+        <hr>
+        <button class="secondary full" id="removeBtn">Remove selected room</button>
+        <button class="text-button full" id="clearBtn">Clear the whole plan</button>
+      </aside>
+      <section class="panel plan-panel">
+        <div class="panel-heading"><div><h3>2D floor plan</h3><p class="hint">Tap a tile to place a room. Tap a room to select it.</p></div><span class="status" id="status">Ready to build</span></div>
+        <div class="plan-wrap"><div class="floor-grid" id="floorGrid" aria-label="Floor plan grid"></div></div>
+        <div class="legend"><span><b class="dot empty"></b> Empty space</span><span><b class="dot filled"></b> Your rooms</span><span><b class="dot selected-dot"></b> Selected</span></div>
+        <div class="plan-actions"><button id="tourBtn">🚶 Walk tour</button><button class="secondary" id="downloadBtn">↓ Download plan</button></div>
+        <div class="tour-box" id="tourBox" hidden><div><strong id="tourTitle">Your walk tour</strong><p id="tourText">Your rooms will appear here.</p></div><div class="tour-controls"><button class="secondary" id="prevTour">←</button><button class="secondary" id="nextTour">→</button><button class="text-button" id="closeTour">Close</button></div></div>
+      </section>
+      <aside class="panel preview-panel">
+        <div class="panel-heading"><div><h3>3D-style preview</h3><p class="hint">A little view of your layout.</p></div><span class="sparkle">✦</span></div>
+        <canvas id="preview" width="520" height="390"></canvas>
+        <div class="preview-note">This is a simple isometric preview. Add rooms to see your building grow.</div>
+        <div class="stats"><div><strong id="roomCount">0</strong><span>rooms added</span></div><div><strong id="materialCount">0</strong><span>materials used</span></div></div>
+      </aside>
+    </div>
+    <footer>Made for big ideas and tiny first steps. <span>DreamBuild Studio ✨</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
